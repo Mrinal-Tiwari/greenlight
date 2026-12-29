@@ -131,10 +131,15 @@ async function refreshBadge() {
 }
 
 /* ---------- router ---------- */
+// The app swaps page content without a page load, so the browser would keep the previous page's scroll position
+// (an invoice opened from the bottom of the dashboard appeared scrolled halfway down). Every page starts at the top.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const toTop = () => window.scrollTo(0, 0);
 function route() {
   cleanup(); cleanup = () => {};
   closeDrawer(true);
   const h = location.hash || '#/';
+  if (!h.startsWith('#/run/')) toTop();            // the run page scrolls up once its content is in (see viewRun), so the old page doesn't jump first
   document.querySelectorAll('nav a').forEach(a => a.classList.remove('on'));
   if (h.startsWith('#/run/')) { viewRun(h.slice(6)); }
   else if (h.startsWith('#/dashboard')) { $('[data-nav=dashboard]').classList.add('on'); viewDashboard(); }
@@ -359,7 +364,7 @@ function openDrawer(samples) {
 /* ---------- run page ---------- */
 async function viewRun(id) {
   let run;
-  try { run = await api('/runs/' + id); } catch (e) { main.innerHTML = `<div class="card empty">Run not found. <a href="#/">Start a new one</a></div>`; return; }
+  try { run = await api('/runs/' + id); } catch (e) { main.innerHTML = `<div class="card empty">Run not found. <a href="#/">Start a new one</a></div>`; toTop(); return; }
   main.innerHTML = `
   <div class="runhead"><a class="btn sm" href="#/dashboard">← Dashboard</a><h1 id="rTitle"></h1><span id="rStatus"></span><span class="muted" id="rSub"></span><button class="btn sm" id="sheetBtn" style="margin-left:auto" hidden></button></div>
   <div class="rungrid">
@@ -367,6 +372,7 @@ async function viewRun(id) {
     <div id="col2"><div class="card empty" id="waiting">Processing… the decision appears when the last stage finishes.</div></div>
     <div class="col3 card"><div class="ptabs"><button class="on" data-tab="pdf">Document</button><button data-tab="fields">Extracted data</button></div><div id="tabBody"></div></div>
   </div>`;
+  toTop();
   $('#rTitle').textContent = run.filename;
   $('#rSub').textContent = `run ${run.id}`;
   let tab = 'pdf', cur = run;
