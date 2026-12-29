@@ -568,13 +568,19 @@ function renderActions(run, fin, reload) {
       <button class="btn bad" id="aReject">Reject</button><button class="btn info" id="aInfo">Request info</button></div>
     <p class="note">Reviewing as <b class="rvname">${esc(getReviewer() || '(sign in, top right)')}</b>. Approve posts the invoice to the ledger. Reject and Request info draft an email addressed to the right owner.</p>`}
     ${drafts}</div>`;
+  let busy = false;
+  const labels = { approve: 'Approving…', reject: 'Rejecting…', request_info: 'Drafting email…' };
   const go = async action => {
+    if (busy) return;
     if (!getReviewer()) { openReviewerPopover(true); return toast('Sign in as a reviewer to continue.', true); }
+    busy = true;
+    const btns = [$('#aApprove'), $('#aReject'), $('#aInfo')], clicked = { approve: btns[0], reject: btns[1], request_info: btns[2] }[action];
+    const orig = clicked.textContent; btns.forEach(b => b.disabled = true); clicked.textContent = labels[action];
     try {
       const r = await api('/runs/' + run.id + '/action', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action, reviewer: getReviewer(), note: ($('#note') || {}).value || '' }) });
       toast(r.message); reload();
-    } catch (e) { toast(e.message, true); }
+    } catch (e) { toast(e.message, true); busy = false; btns.forEach(b => b.disabled = false); clicked.textContent = orig; }
   };
   if (!fin) { $('#aApprove').onclick = () => go('approve'); $('#aReject').onclick = () => go('reject'); $('#aInfo').onclick = () => go('request_info'); }
   box.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { navigator.clipboard.writeText($('#' + b.dataset.copy).value); toast('Copied.'); });

@@ -1,4 +1,4 @@
-﻿"""Reviewer actions (Approve / Reject / Request Info) and follow-up email drafting."""
+"""Reviewer actions (Approve / Reject / Request Info) and follow-up email drafting."""
 import re
 import time
 
@@ -94,7 +94,7 @@ def _llm_polish(subject: str, body: str, facts: dict) -> str | None:
               "do not invent details or add commitments. Plain text only, no markdown, no subject line. Sign off as 'Accounts Payable'.\n\n" + body)
     try:
         r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{config.GEMINI_MODELS[0]}:generateContent",
-                       headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=20,
+                       headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=5,
                        json={"contents": [{"parts": [{"text": prompt}]}],
                              "generationConfig": {"temperature": 0.3}})
         r.raise_for_status()

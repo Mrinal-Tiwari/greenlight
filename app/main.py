@@ -138,17 +138,21 @@ class ActionBody(BaseModel):
     note: str = ""
 
 
+_act_lock = threading.Lock()
+
+
 @app.post("/api/runs/{run_id}/action")
 def act(run_id: str, body: ActionBody):
-    r = store.get_run(run_id)
-    if not r:
-        raise HTTPException(404, "Run not found")
-    try:
-        result = actions.apply_action(r, body.action, body.reviewer, body.note[:1000])
-    except ValueError as e:
-        raise HTTPException(400, str(e))
-    store.save_run(r)
-    return result
+    with _act_lock:   # one action at a time, so duplicate clicks cannot overwrite each other
+        r = store.get_run(run_id)
+        if not r:
+            raise HTTPException(404, "Run not found")
+        try:
+            result = actions.apply_action(r, body.action, body.reviewer, body.note[:1000])
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        store.save_run(r)
+        return result
 
 
 @app.post("/api/reset")
