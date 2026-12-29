@@ -1,0 +1,12 @@
+# --- needed to run the app (Render installs this file) ---
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20      # file uploads
+pypdf==5.1.0                  # reads the PDF text layer
+httpx==0.28.1                 # Gemini REST calls (and the test client)
+python-dotenv==1.0.1          # loads .env locally
+
+# --- sample-invoice generator (scripts/make_samples.py) and tests ---
+reportlab==4.2.5
+pillow==13.0.0
+pytest==8.3.4

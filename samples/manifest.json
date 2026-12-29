@@ -1,0 +1,114 @@
+[
+  {
+    "file": "01_happy_path_acme.pdf",
+    "title": "Clean invoice, perfect match",
+    "group": "Happy path",
+    "description": "Digital PDF, explicit PO, all 3 lines match price, quantity and receipts. Should run touchless.",
+    "expected": "AUTO_APPROVED",
+    "featured": true
+  },
+  {
+    "file": "02_rounding_variance_helix.pdf",
+    "title": "Tiny price rounding (auto-clear)",
+    "group": "Happy path",
+    "description": "Toner billed at $75.00 vs PO $74.99 ($0.06 total). The 3-part test (low value, clear evidence, defined policy) clears it without a human.",
+    "expected": "AUTO_APPROVED",
+    "featured": false
+  },
+  {
+    "file": "03_split_po_partial_northwind.pdf",
+    "title": "Split PO: partial billing (invoice 2 of 3)",
+    "group": "Happy path",
+    "description": "Vendor bills part of a large PO. A prior invoice already billed 2,000 cartons. Matching uses cumulative received-and-unbilled balances.",
+    "expected": "AUTO_APPROVED",
+    "featured": true
+  },
+  {
+    "file": "04_split_po_overbilled_northwind.pdf",
+    "title": "Split PO: over-billing the remainder",
+    "group": "Edge case",
+    "description": "Vendor invoices 2,000 more cartons after earlier invoices; the cumulative balance and receipts do not support it.",
+    "expected": "QUANTITY_MISMATCH",
+    "featured": true
+  },
+  {
+    "file": "05_invoice_beat_receipt_acme.pdf",
+    "title": "Invoice beat the goods receipt",
+    "group": "Edge case",
+    "description": "Valid invoice, but the warehouse has not posted the receipt. Routes to Receiving, not back to the vendor.",
+    "expected": "MISSING_RECEIPT",
+    "featured": true
+  },
+  {
+    "file": "06_uom_mismatch_kestrel.pdf",
+    "title": "Unit of measure mismatch (cases vs bottles)",
+    "group": "Edge case",
+    "description": "PO is 240 bottles at $6.25; invoice bills 10 cases at $150.00. The agent converts (24/case) and shows the values reconcile, but routes the unit change for confirmation.",
+    "expected": "UOM_MISMATCH",
+    "featured": false
+  },
+  {
+    "file": "07_line_swap_same_total_helix.pdf",
+    "title": "Inflated line hidden by a correct total",
+    "group": "Edge case",
+    "description": "Chair price +$15 (x10) offset by a desk price -$30 (x5). The invoice total equals the PO exactly, so only line-level matching catches it.",
+    "expected": "PRICE_VARIANCE",
+    "featured": true
+  },
+  {
+    "file": "08_unlisted_freight_acme.pdf",
+    "title": "Unlisted freight and fuel surcharge",
+    "group": "Edge case",
+    "description": "Core PO line matches perfectly, but $85 freight and a $12.50 surcharge appear that the PO does not allow.",
+    "expected": "UNLISTED_CHARGE",
+    "featured": false
+  },
+  {
+    "file": "09_no_po_helix.pdf",
+    "title": "Non-PO invoice (catering)",
+    "group": "Edge case",
+    "description": "Known vendor, no PO number, nothing on the vendor's POs matches. Routed to Procurement; never guessed onto a PO.",
+    "expected": "NO_PO",
+    "featured": false
+  },
+  {
+    "file": "10_unrecognized_vendor.pdf",
+    "title": "Unrecognized vendor",
+    "group": "Edge case",
+    "description": "'Zenith Trading LLC' is not in the vendor master but quotes a real Acme PO. Goes to HOLD for onboarding, never to payment.",
+    "expected": "UNRECOGNIZED_VENDOR",
+    "featured": true
+  },
+  {
+    "file": "11_duplicate_altered_number_acme.pdf",
+    "title": "Duplicate with an altered invoice number",
+    "group": "Edge case",
+    "description": "INV-A-2041A resubmits the already-paid INV-A-2041 (same amount, same PO). Exact-match duplicate checks would miss it.",
+    "expected": "DUPLICATE_INVOICE",
+    "featured": true
+  },
+  {
+    "file": "12_bank_detail_hijack_acme.pdf",
+    "title": "Forged invoice with swapped bank account",
+    "group": "Edge case",
+    "description": "Identical in every detail to a genuine Acme invoice except the bank account, plus 'our new account goes live today' and quarter-end timing.",
+    "expected": "BANK_DETAIL_CHANGE",
+    "featured": true
+  },
+  {
+    "file": "13_missing_fields_helix.pdf",
+    "title": "Missing invoice number, date and total",
+    "group": "Edge case",
+    "description": "Messy vendor PDF with no invoice number, no date and no stated total. The agent asks for the missing fields instead of guessing.",
+    "expected": "MISSING_FIELDS",
+    "featured": true
+  },
+  {
+    "file": "14_scanned_invoice_kestrel.pdf",
+    "title": "Scanned, skewed image invoice",
+    "group": "Edge case",
+    "description": "An image-only PDF with noise and a slight rotation (no text layer). Needs the vision model; without it the agent says it cannot read it.",
+    "expected": "AUTO_APPROVED",
+    "featured": true
+  }
+]

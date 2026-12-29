@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0D10">
+<title>Greenlight</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/"><span class="logo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span><span>Greenlight</span></a>
+  <nav>
+    <a href="#/dashboard" data-nav="dashboard">Dashboard <span id="navBadge" class="badge" hidden></span></a>
+    <a href="#/sheet" data-nav="sheet">Master Sheet</a>
+  </nav>
+  <div class="spacer"></div>
+  <span id="llmPill" class="status"><i class="dotc"></i><span id="llmText">…</span></span>
+  <div class="rv" id="reviewerBox"></div>
+  <div class="menu" id="menuBox">
+    <button class="kebab" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="More options" title="More">⋮</button>
+    <div class="menu-pop" id="menuPop" role="menu" hidden>
+      <button role="menuitem" id="miDemo"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg><span>Demo invoices</span></button>
+      <hr>
+      <button role="menuitem" id="miReset" class="danger"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3"/><path d="M3 4v5h5"/></svg><span>Reset data</span></button>
+    </div>
+  </div>
+</header>
+<main id="main"></main>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

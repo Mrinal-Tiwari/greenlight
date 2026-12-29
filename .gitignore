@@ -1,0 +1,31 @@
+# --- secrets: never commit these ---
+.env
+.env.*
+!.env.example
+
+# --- local database (created automatically on first start; holds runs, PDFs and the ledger) ---
+data/ap.db
+data/*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Python / tooling ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- local-only output ---
+logs/
+*.log
+shots/
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

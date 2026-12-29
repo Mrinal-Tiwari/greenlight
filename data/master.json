@@ -1,0 +1,61 @@
+{
+  "policy": {
+    "auto_clear_max_usd": 25.0,
+    "period_end_review_min_usd": 5000.0,
+    "period_end_window_days": 2,
+    "total_arithmetic_tolerance_usd": 0.05,
+    "tax_tolerance_usd": 1.0,
+    "duplicate_amount_tolerance_pct": 1.0,
+    "holidays": ["2026-01-01", "2026-05-25", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25"]
+  },
+  "vendors": [
+    {
+      "id": "V001",
+      "name": "Acme Industrial Supplies Inc.",
+      "aliases": ["Acme Industrial Supplies", "Acme Industrial"],
+      "tax_id": "US-47-1234567",
+      "bank": {"bank_name": "First National Bank", "account_number": "4021889112", "routing": "021000021"},
+      "email": "billing@acmeindustrial.example",
+      "tolerance": {"price_pct": 2.0, "price_abs_usd": 50.0}
+    },
+    {
+      "id": "V002",
+      "name": "Northwind Packaging Co.",
+      "aliases": ["Northwind Packaging"],
+      "tax_id": "US-82-7766554",
+      "bank": {"bank_name": "Commerce Trust", "account_number": "7710224550", "routing": "011401533"},
+      "email": "ar@northwindpack.example",
+      "tolerance": {"price_pct": 1.0, "price_abs_usd": 25.0}
+    },
+    {
+      "id": "V003",
+      "name": "Helix Office Solutions LLC",
+      "aliases": ["Helix Office Solutions", "Helix Office"],
+      "tax_id": "US-33-9081726",
+      "bank": {"bank_name": "Lakeside Savings", "account_number": "3305517742", "routing": "071000013"},
+      "email": "invoices@helixoffice.example",
+      "tolerance": {"price_pct": 1.5, "price_abs_usd": 20.0}
+    },
+    {
+      "id": "V004",
+      "name": "Kestrel Chemical Corp.",
+      "aliases": ["Kestrel Chemical", "Kestrel Chem"],
+      "tax_id": "US-59-4410087",
+      "bank": {"bank_name": "Summit Bank", "account_number": "6120933081", "routing": "031100649"},
+      "email": "accounts@kestrelchem.example",
+      "tolerance": {"price_pct": 2.5, "price_abs_usd": 60.0}
+    }
+  ],
+  "teams": {
+    "Receiving": {"label": "Receiving / Warehouse Ops", "email": "receiving@buyerco.example"},
+    "Procurement": {"label": "Procurement", "email": "procurement@buyerco.example"},
+    "Vendor": {"label": "Vendor (billing contact)", "email": ""},
+    "AP Lead": {"label": "AP Lead / Fraud Review", "email": "ap-lead@buyerco.example"},
+    "Vendor Onboarding": {"label": "Vendor Onboarding", "email": "onboarding@buyerco.example"}
+  },
+  "uom_conversions": {
+    "KC-SOL-5": {"CS": 24, "EA": 1},
+    "AC-BLT-M8": {"BOX": 1, "CS": 10},
+    "HX-PPR-A4": {"RM": 1, "CS": 5}
+  }
+}
